@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Успешно</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 50px; }
+        .success { color: green; font-size: 24px; }
+        .info { margin-top: 20px; padding: 20px; background: #f0f0f0; display: inline-block; text-align: left; }
+        a { display: inline-block; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="success">✓ Бронирование подтверждено!</div>
+    <div class="info">
+        <p><strong>Номер:</strong> {{ booking.room.get_type_display }}</p>
+        <p><strong>Гость:</strong> {{ booking.guest_full_name }}</p>
+        <p><strong>Даты:</strong> {{ booking.check_in_date }} — {{ booking.check_out_date }}</p>
+        <p><strong>Телефон:</strong> {{ booking.guest_phone }}</p>
+        <p><strong>Email:</strong> {{ booking.guest_email }}</p>
+    </div>
+    <p><a href="{% url 'report' %}">Мои бронирования</a> | <a href="/">На главную</a></p>
+</body>
+</html>

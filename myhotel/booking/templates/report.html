@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Мои бронирования</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #333; color: white; }
+        .total { margin-top: 20px; font-size: 18px; }
+        a { display: inline-block; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Мои бронирования</h1>
+    <p>Привет, {{ user_name }}!</p>
+    <div class="total">Всего бронирований: {{ total_count }}</div>
+
+    {% if bookings %}
+    <table>
+        <thead>
+            <tr><th>Тип номера</th><th>Гость</th><th>Дата заезда</th><th>Дата выезда</th><th>Телефон</th></tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.room.get_type_display }}</td>
+                <td>{{ booking.guest_full_name }}</td>
+                <td>{{ booking.check_in_date }}</td>
+                <td>{{ booking.check_out_date }}</td>
+                <td>{{ booking.guest_phone }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>У вас пока нет бронирований.</p>
+    {% endif %}
+
+    <p><a href="/">На главную</a> | <a href="{% url 'logout' %}">Выйти</a></p>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Отель</title>
+    <style>
+        body { font-family: Arial; margin: 0; padding: 20px; }
+        .header { background: #333; color: white; padding: 10px; margin-bottom: 20px; }
+        .header a { color: white; margin-left: 15px; }
+        .room { border: 1px solid #ddd; padding: 15px; margin: 10px; display: inline-block; width: 250px; vertical-align: top; }
+        .room-img { width: 100%; height: 150px; object-fit: cover; margin-bottom: 10px; }
+        .price { color: green; font-size: 20px; }
+        button { background: green; color: white; padding: 8px; border: none; cursor: pointer; }
+        .filter { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <strong>Отель</strong>
+        {% if request.session.user_id %}
+            Привет, {{ request.session.user_name }}
+            <a href="{% url 'report' %}">Мои бронирования</a>
+            <a href="{% url 'logout' %}">Выйти</a>
+        {% else %}
+            <a href="{% url 'login' %}">Войти</a>
+        {% endif %}
+    </div>
+
+    <div class="container">
+        <h1>Наши номера</h1>
+
+        <form method="get" class="filter">
+            <select name="type">
+                <option value="">Все типы</option>
+                <option value="single">Одноместный</option>
+                <option value="double">Двухместный</option>
+                <option value="luxe">Люкс</option>
+            </select>
+            <input type="number" name="price_min" placeholder="Цена от">
+            <input type="number" name="price_max" placeholder="Цена до">
+            <button type="submit">Применить</button>
+        </form>
+
+        {% for room in rooms %}
+        <div class="room">
+            <!-- Фото номера -->
+            {% if room.image %}
+                <img src="{{ room.image }}" alt="{{ room.get_type_display }}" class="room-img">
+            {% else %}
+                <div class="room-img" style="background:#ddd; display:flex; align-items:center; justify-content:center;">Нет фото</div>
+            {% endif %}
+
+            <h3>{{ room.get_type_display }}</h3>
+            <p>{{ room.description|default:"Уютный номер" }}</p>
+            <div class="price">{{ room.price_per_night }} ₽/сутки</div>
+            {% if request.session.user_id %}
+                <a href="{% url 'book' room.id %}"><button>Забронировать</button></a>
+            {% else %}
+                <a href="{% url 'login' %}"><button style="background: gray;">Войдите</button></a>
+            {% endif %}
+        </div>
+        {% empty %}
+        <p>Нет доступных номеров</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

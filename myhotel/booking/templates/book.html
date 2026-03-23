@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Бронирование</title>
+    <style>
+        body { font-family: Arial; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .form { border: 1px solid #ddd; padding: 30px; width: 400px; }
+        input { width: 100%; padding: 8px; margin: 10px 0; }
+        button { width: 100%; padding: 10px; background: green; color: white; border: none; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <div class="form">
+        <h2>Бронирование номера</h2>
+        <p><strong>{{ room.get_type_display }}</strong> — {{ room.price_per_night }} ₽/сутки</p>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="guest_full_name" placeholder="ФИО гостя" required>
+            <input type="date" name="guest_birth_date" required>
+            <input type="tel" name="guest_phone" placeholder="Телефон" required>
+            <input type="email" name="guest_email" placeholder="Email" required>
+            <input type="date" name="check_in_date" required>
+            <input type="date" name="check_out_date" required>
+            <button type="submit">Забронировать</button>
+        </form>
+        <p style="text-align:center; margin-top:15px;"><a href="/">На главную</a></p>
+    </div>
+</body>
+</html>
